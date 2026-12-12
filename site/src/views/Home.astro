@@ -48,7 +48,7 @@ const site = Astro.site ?? new URL(Astro.url.origin)
         !waitlist && (
           <div class="hero-cta">
             <div class="hero-actions">
-              <CtaLink locale={locale} size="trial" />
+              <CtaLink locale={locale} size="trial" placement="home-hero" />
               <a class="btn btn--ghost hero-secondary" href={path('pricing', locale)}>
                 {t.home.secondaryCta}
               </a>
@@ -110,7 +110,7 @@ const site = Astro.site ?? new URL(Astro.url.origin)
     <div class="wrap closing-inner">
       <h2 id="closing" class="display closing-title" set:html={t.home.closingTitle} />
       <div class="closing-cta">
-        <CtaLink locale={locale} size="trial" />
+        <CtaLink locale={locale} size="trial" placement="home-end" />
         {!waitlist && TRIAL_DAYS > 0 && <p>{t.cta.noCard} · {t.cta.cancel}</p>}
       </div>
     </div>

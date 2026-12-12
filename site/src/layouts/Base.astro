@@ -72,7 +72,18 @@ const ogImage = new URL('/og-image.png', origin).href
 
     {
       UMAMI.scriptUrl && UMAMI.websiteId && (
-        <script is:inline defer src={UMAMI.scriptUrl} data-website-id={UMAMI.websiteId} />
+        <script
+          is:inline
+          defer
+          src={UMAMI.scriptUrl}
+          data-website-id={UMAMI.websiteId}
+          data-performance="true"
+        />
+      )
+    }
+    {
+      UMAMI.recorderUrl && UMAMI.websiteId && (
+        <script is:inline defer src={UMAMI.recorderUrl} data-website-id={UMAMI.websiteId} />
       )
     }
   </head>

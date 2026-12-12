@@ -33,10 +33,15 @@ export const API_DOCS_URL: string = env.PUBLIC_API_DOCS_URL || ''
 export const CTA_MODE: 'signup' | 'waitlist' =
   env.PUBLIC_CTA_MODE === 'waitlist' ? 'waitlist' : 'signup'
 
-/** Cookieless Umami analytics; the script is only added when both are set. */
+/**
+ * Cookieless Umami analytics; the script is only added when both are set.
+ * `recorderUrl` adds Umami's recorder for click and scroll heatmaps (turned
+ * on per website in Umami's dashboard, replays left off there): empty, none.
+ */
 export const UMAMI = {
   scriptUrl: env.PUBLIC_UMAMI_SCRIPT_URL || '',
   websiteId: env.PUBLIC_UMAMI_WEBSITE_ID || '',
+  recorderUrl: env.PUBLIC_UMAMI_RECORDER_URL || '',
 }
 
 export const appUrl = (path: string) => `${APP_URL}${path}`

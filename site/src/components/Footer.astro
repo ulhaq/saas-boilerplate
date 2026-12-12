@@ -19,7 +19,9 @@ const columns = [
     links: [
       { href: path('features', locale), label: t.nav.features },
       { href: path('pricing', locale), label: t.nav.pricing },
-      ...(CTA_MODE === 'signup' ? [{ href: appUrl('/register'), label: t.footer.register }] : []),
+      ...(CTA_MODE === 'signup'
+        ? [{ href: appUrl('/register'), label: t.footer.register, event: 'cta-signup' }]
+        : []),
       ...(API_DOCS_URL ? [{ href: API_DOCS_URL, label: t.footer.apiDocs }] : []),
     ],
   },
@@ -54,7 +56,13 @@ const columns = [
             <ul>
               {column.links.map((link) => (
                 <li>
-                  <a href={link.href}>{link.label}</a>
+                  {'event' in link ? (
+                    <a href={link.href} data-umami-event={link.event} data-umami-event-placement="footer">
+                      {link.label}
+                    </a>
+                  ) : (
+                    <a href={link.href}>{link.label}</a>
+                  )}
                 </li>
               ))}
             </ul>

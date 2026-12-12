@@ -151,7 +151,13 @@ const ctaHref = CTA_MODE === 'waitlist' ? `${path('home', locale)}#waitlist` : a
               <li>{row.label}</li>
             ))}
           </ul>
-          <a class:list={['btn', recommended ? '' : 'btn--ghost']} href={ctaHref}>
+          <a
+            class:list={['btn', recommended ? '' : 'btn--ghost']}
+            href={ctaHref}
+            data-umami-event={CTA_MODE === 'waitlist' ? 'cta-waitlist' : 'cta-signup'}
+            data-umami-event-placement="pricing"
+            data-umami-event-plan={plan.name}
+          >
             {CTA_MODE === 'waitlist'
               ? t.nav.waitlist
               : free || !TRIAL_DAYS

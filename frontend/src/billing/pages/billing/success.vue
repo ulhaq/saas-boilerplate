@@ -58,6 +58,7 @@ import { Skeleton } from '@/foundation/components/ui/skeleton'
 import PageHeader from '@/foundation/components/common/PageHeader.vue'
 import { useSubscriptionStore } from '@/billing/stores/subscription'
 import { useErrorHandler } from '@/foundation/composables/useErrorHandler'
+import { trackEvent } from '@/foundation/lib/analytics'
 
 // The subscription is activated by Stripe webhooks, which can lag the
 // redirect back from checkout - poll briefly before settling on "pending".
@@ -85,6 +86,8 @@ onMounted(async () => {
       if (data.status === 'active' || data.status === 'trialing') {
         isSuccess.value = true
         isPending.value = false
+        // Nothing is stored to skip a reload: analytics keeps nothing on the device
+        trackEvent('subscription-started', { trial: data.status === 'trialing' })
         isLoading.value = false
         // Sync the global store so the banner and router guard see the
         // activated subscription without a reload.

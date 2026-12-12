@@ -128,6 +128,7 @@ import { useValidation } from '@/foundation/composables/useValidation'
 import { useRules } from '@/foundation/composables/useRules'
 import { useI18n } from 'vue-i18n'
 import { legalUrl } from '@/foundation/constants'
+import { trackEvent } from '@/foundation/lib/analytics'
 
 const { resolveError, resolveFieldErrors } = useErrorHandler()
 const rules = useRules()
@@ -163,6 +164,7 @@ async function onSubmit() {
       terms_accepted: true,
       locale: locale.value as SupportedLocale,
     })
+    trackEvent('signup')
     responseMessage.value = t('auth.verifyEmailSent')
     awaitingVerification.value = true
     sent.value = true

@@ -41,7 +41,7 @@ const links = (['features', 'pricing', 'about', 'contact'] as const).map((key) =
         {t.switchLanguage}
       </a>
       {CTA_MODE === 'signup' && <a class="login" href={appUrl('/login')}>{t.nav.login}</a>}
-      <CtaLink locale={locale} size="small" />
+      <CtaLink locale={locale} size="small" placement="header" />
     </div>
 
     <details class="mobile">
@@ -52,7 +52,7 @@ const links = (['features', 'pricing', 'about', 'contact'] as const).map((key) =
         <a href={path(page ?? 'home', other)} hreflang={other} lang={other}>
           {t.switchLanguage}
         </a>
-        <CtaLink locale={locale} />
+        <CtaLink locale={locale} placement="menu" />
       </div>
     </details>
   </div>

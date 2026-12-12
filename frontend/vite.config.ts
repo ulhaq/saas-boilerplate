@@ -26,7 +26,9 @@ function brandAssets(): Plugin {
 /**
  * Umami analytics (opt-in, compose profile `analytics`): adds the tracking
  * script to index.html only when VITE_UMAMI_SCRIPT_URL is set, so a setup
- * without Umami ships no dead script tag.
+ * without Umami ships no dead script tag. Every payload first passes
+ * `window.umamiBeforeSend` (src/foundation/lib/analytics.ts), which strips
+ * ids, tokens and query strings from the URLs it reports.
  */
 function umamiScript(): Plugin {
   let env: Record<string, string> = {}
@@ -41,7 +43,13 @@ function umamiScript(): Plugin {
       return [
         {
           tag: 'script',
-          attrs: { defer: true, src, 'data-website-id': env.VITE_UMAMI_WEBSITE_ID ?? '' },
+          attrs: {
+            defer: true,
+            src,
+            'data-website-id': env.VITE_UMAMI_WEBSITE_ID ?? '',
+            'data-before-send': 'umamiBeforeSend',
+            'data-performance': 'true',
+          },
           injectTo: 'head',
         },
       ]

@@ -11,6 +11,7 @@ import { useConfirm } from '@/foundation/composables/useConfirm'
 import { useToast } from '@/foundation/composables/useToast'
 import { useErrorHandler } from '@/foundation/composables/useErrorHandler'
 import { useSaveFeedback } from '@/foundation/composables/useSaveFeedback'
+import { trackEvent } from '@/foundation/lib/analytics'
 import { useBillingFormat, type ComparisonRow } from '@/billing/composables/useBillingFormat'
 import type { SubscriptionOut, PlanOut, PlanPriceOut } from '@/billing/types'
 
@@ -346,6 +347,7 @@ export function useBillingPage() {
     isTrialing.value = true
     try {
       const data = await subscriptionStore.startTrial(priceId)
+      trackEvent('checkout-started', { trial: true })
       window.location.href = data.checkout_url
     } catch (err: unknown) {
       toast({ title: resolveError(err), variant: 'destructive' })
@@ -371,6 +373,7 @@ export function useBillingPage() {
     isCheckingOut.value = true
     try {
       const data = await subscriptionStore.checkout(priceId)
+      trackEvent('checkout-started', { trial: false })
       window.location.href = data.checkout_url
     } catch (err: unknown) {
       toast({ title: resolveError(err), variant: 'destructive' })

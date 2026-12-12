@@ -230,6 +230,10 @@ All user-facing strings go through `vue-i18n`. Use `const { t } = useI18n()` in 
 
 Key namespaces: `auth.*`, `nav.*`, `common.*`, `settings.*`, `errors.api.*`, `errors.fields.*`
 
+## Analytics
+
+Umami (opt-in via `VITE_UMAMI_SCRIPT_URL`) goes through `foundation/lib/analytics.ts`: URLs are scrubbed of ids, tokens and query strings before they are sent. Record a funnel step with `trackEvent('project-created')` (no user content in the data), and call `registerPrivateAnalyticsPath()` in the module's `setup()` for routes whose path carries a secret or user content.
+
 ## Testing
 
 Component tests live in `tests/unit/`, mirroring the `src/` path of the code they test (`tests/unit/billing/pages/settings/billing.test.ts` tests `src/billing/pages/settings/billing.vue`), and run with Vitest in a simulated DOM (`happy-dom`, `@vue/test-utils`); `vitest.config.ts` reuses the Vite config. `billing.test.ts` is the model: mount the page per state with a real Pinia store whose API-calling actions are replaced by `vi.fn()`, mock `useConfirm`/`useToast` with `vi.mock`, then assert what the user sees and which store action a click calls. Look up visible text through i18n keys (`i18n.global.t(...)`), not hard-coded copy. Fixtures use the generated API types, so `npm run typecheck` flags fixtures that drift from the backend. CI runs `npm test`.

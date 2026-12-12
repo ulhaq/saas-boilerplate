@@ -15,9 +15,11 @@ interface Props {
   size?: 'small' | 'default' | 'trial'
   variant?: 'solid' | 'ghost'
   class?: string
+  /** Where the link sits, reported with the analytics click event. */
+  placement: string
 }
 
-const { locale, size = 'default', variant = 'solid', class: extra } = Astro.props
+const { locale, size = 'default', variant = 'solid', class: extra, placement } = Astro.props
 const t = useMessages(locale)
 
 const waitlist = CTA_MODE === 'waitlist'
@@ -32,6 +34,8 @@ const label = waitlist
 <a
   class:list={['btn', { 'btn--small': size === 'small', 'btn--ghost': variant === 'ghost' }, extra]}
   href={href}
+  data-umami-event={waitlist ? 'cta-waitlist' : 'cta-signup'}
+  data-umami-event-placement={placement}
 >
   {label}
 </a>

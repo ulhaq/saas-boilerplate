@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { projectsApi } from '@/example/api/projects'
+import { trackEvent } from '@/foundation/lib/analytics'
 import type { PaginatedResponse } from '@/foundation/types'
 import type { ProjectIn, ProjectOut, ProjectPatch } from '@/example/types/project'
 
@@ -20,6 +21,7 @@ export const useProjectsStore = defineStore('projects', () => {
 
   async function create(data: ProjectIn): Promise<ProjectOut> {
     const { data: project } = await projectsApi.create(data)
+    trackEvent('project-created')
     return project
   }
 
